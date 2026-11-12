@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Statistik - APLIKASI PAUD DAN TK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        appBg: '#0f172a',
+                        cardBg: 'rgba(30, 41, 59, 0.7)',
+                        c1: '#00f0ff',
+                        c2: '#00ffaa',
+                        c3: '#ff529a',
+                        c4: '#ffd000',
+                        c5: '#ff7a00',
+                        c6: '#b052ff'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="text-white font-sans min-h-screen flex flex-col relative items-center overflow-x-hidden">
+
+    <!-- Animasi Bangun Datar Bergerak Ke Atas -->
+    <ul class="bg-shapes">
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+    </ul>
+
+    <!-- Header -->
+    <header class="w-full text-center py-8 z-20 relative drop-shadow-md">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-c1 via-c2 to-c4 drop-shadow-lg mb-2">
+            📊 Panel Statistik Admin
+        </h1>
+        <p class="text-slate-300">Memantau aktivitas lebih dari puluhan ribu anak secara langsung!</p>
+        
+        <button onclick="window.location.href='index.html'" class="mt-6 bg-slate-800/80 hover:bg-slate-700/80 transition-colors border border-slate-600 px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+            ⬅ Kembali ke Dashboard
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 w-full flex-grow flex flex-col z-10 relative mb-12">
+        
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-cardBg/60 backdrop-blur-md rounded-2xl p-6 border-b-4 border-c1 shadow-lg text-center">
+                <h3 class="text-slate-400 font-bold mb-1">Total Pengguna</h3>
+                <div id="totalUsers" class="text-4xl font-extrabold text-c1">⏳</div>
+            </div>
+            <div class="bg-cardBg/60 backdrop-blur-md rounded-2xl p-6 border-b-4 border-c3 shadow-lg text-center">
+                <h3 class="text-slate-400 font-bold mb-1">Total Klik Kategori</h3>
+                <div id="totalKategori" class="text-4xl font-extrabold text-c3">⏳</div>
+            </div>
+            <div class="bg-cardBg/60 backdrop-blur-md rounded-2xl p-6 border-b-4 border-c4 shadow-lg text-center">
+                <h3 class="text-slate-400 font-bold mb-1">Total Klik Aplikasi</h3>
+                <div id="totalAplikasi" class="text-4xl font-extrabold text-c4">⏳</div>
+            </div>
+        </div>
+
+        <!-- Notifikasi URL Belum Diseting -->
+        <div id="warningUrl" class="hidden bg-red-500/20 border border-red-500 rounded-2xl p-6 mb-8 text-center backdrop-blur-md shadow-lg">
+            <h2 class="text-red-400 font-bold text-xl mb-2">⚠️ URL Apps Script Belum Dikonfigurasi!</h2>
+            <p class="text-slate-300">Admin, silakan ikuti petunjuk untuk memasukkan URL Web App Google Apps Script ke dalam file kode agar statistik ini bisa bekerja.</p>
+        </div>
+
+        <!-- Charts Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full" id="chartsContainer">
+            
+            <!-- Bar Chart: Aplikasi Terpopuler -->
+            <div class="bg-cardBg/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-6 shadow-2xl flex flex-col items-center">
+                <h3 class="text-2xl font-bold text-c4 mb-6">🏆 Aplikasi Terpopuler</h3>
+                <div class="w-full relative h-[300px] md:h-[400px]">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Pie Chart: Kategori Favorit -->
+            <div class="bg-cardBg/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-6 shadow-2xl flex flex-col items-center">
+                <h3 class="text-2xl font-bold text-c3 mb-6">🎯 Kategori Favorit</h3>
+                <div class="w-full relative h-[300px] md:h-[400px] flex justify-center">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Bar Chart: Kecamatan Tertinggi -->
+            <div class="bg-cardBg/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-6 shadow-2xl flex flex-col items-center md:col-span-2">
+                <h3 class="text-2xl font-bold text-c2 mb-6">📍 Wilayah Pengguna (Kecamatan)</h3>
+                <div class="w-full relative h-[300px] md:h-[400px]">
+                    <canvas id="barKecamatan"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Watermark / Footer -->
+    <footer class="w-full text-center py-6 mt-auto z-20 relative text-slate-400 text-sm drop-shadow-md backdrop-blur-sm bg-slate-900/30 border-t border-slate-700/30">
+        <p class="font-bold text-slate-300 tracking-wide mb-1">Aplikasi PAUD TK Versi 1.00</p>
+        <p>Created By Fudak Winduko, SH. , M.Pd.</p>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzjonURAa1hE-zRy_KdqUSp98qP6nGwELZX18rt3z0q05tPf4HXEhydA2UuN2dzd9iw/exec';
+
+        Chart.defaults.color = '#cbd5e1'; // Text slate-300
+        Chart.defaults.font.family = 'sans-serif';
+
+        async function muatData() {
+            if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_ID')) {
+                document.getElementById('warningUrl').classList.remove('hidden');
+                document.getElementById('totalUsers').innerText = '-';
+                document.getElementById('totalKategori').innerText = '-';
+                document.getElementById('totalAplikasi').innerText = '-';
+                return;
+            }
+
+            try {
+                // Fetch data dari Google Apps Script (Metode GET)
+                const res = await fetch(APPS_SCRIPT_URL);
+                const data = await res.json();
+                
+                // Update Summary
+                document.getElementById('totalUsers').innerText = data.totalUsers.toLocaleString();
+                
+                const labelsKat = Object.keys(data.kategoriCount);
+                const dataKat = Object.values(data.kategoriCount);
+                const totalKat = dataKat.reduce((a,b)=>a+b,0);
+                document.getElementById('totalKategori').innerText = totalKat.toLocaleString();
+
+                const labelsApp = Object.keys(data.aplikasiCount);
+                const dataApp = Object.values(data.aplikasiCount);
+                const totalApp = dataApp.reduce((a,b)=>a+b,0);
+                document.getElementById('totalAplikasi').innerText = totalApp.toLocaleString();
+
+                // Render chart yang sudah ada
+                renderPieChart(labelsKat, dataKat);
+                renderBarChart(labelsApp, dataApp);
+
+                // Ekstrak data Kecamatan jika sudah tersedia
+                if (data.kecamatanCount) {
+                    const labelsKec = Object.keys(data.kecamatanCount);
+                    const dataKec = Object.values(data.kecamatanCount);
+                    renderBarKecamatan(labelsKec, dataKec);
+                }
+
+            } catch (e) {
+                console.error("Gagal memuat data statistik", e);
+                alert("Gagal memuat data dari server. Pastikan URL Apps Script benar dan Web App bisa diakses secara publik (Anyone).");
+            }
+        }
+
+        function renderPieChart(labels, data) {
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [
+                            '#ff529a', '#00f0ff', '#ffd000', '#00ffaa', '#b052ff', '#ff7a00'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 20, font: { size: 14 } } }
+                    },
+                    cutout: '60%'
+                }
+            });
+        }
+
+        function renderBarChart(labels, data) {
+            // Sort data untuk Bar Chart agar yang paling populer di atas
+            let mapped = labels.map((l, i) => ({ label: l, val: data[i] }));
+            mapped.sort((a,b) => b.val - a.val);
+            // Ambil Top 10 saja agar rapi
+            mapped = mapped.slice(0, 10);
+            
+            const sortedLabels = mapped.map(m => m.label);
+            const sortedData = mapped.map(m => m.val);
+
+            const ctx = document.getElementById('barChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedLabels,
+                    datasets: [{
+                        label: 'Jumlah Klik',
+                        data: sortedData,
+                        backgroundColor: [
+                            '#ff529a', '#00f0ff', '#ffd000', '#00ffaa', '#b052ff', 
+                            '#ff7a00', '#ff529a', '#00f0ff', '#ffd000', '#00ffaa'
+                        ],
+                        borderRadius: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', // Diagram batang horizontal agar nama panjang muat
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.1)' }, beginAtZero: true },
+                        y: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function renderBarKecamatan(labels, data) {
+            // Sort data untuk Bar Chart agar yang paling populer di atas
+            let mapped = labels.map((l, i) => ({ label: l, val: data[i] }));
+            mapped.sort((a,b) => b.val - a.val);
+            mapped = mapped.slice(0, 10); // Top 10 Kecamatan
+            
+            const sortedLabels = mapped.map(m => m.label);
+            const sortedData = mapped.map(m => m.val);
+
+            const ctx = document.getElementById('barKecamatan').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedLabels,
+                    datasets: [{
+                        label: 'Jumlah Pengguna',
+                        data: sortedData,
+                        backgroundColor: [
+                            '#00ffaa', '#b052ff', '#ff7a00', '#ff529a', '#00f0ff', 
+                            '#ffd000', '#00ffaa', '#b052ff', '#ff7a00', '#ff529a'
+                        ],
+                        borderRadius: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'x', // Vertikal agar beda dengan chart aplikasi
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { grid: { color: 'rgba(255,255,255,0.1)' }, beginAtZero: true }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Jalankan saat halaman dimuat
+        muatData();
+    </script>
+</body>
+</html>

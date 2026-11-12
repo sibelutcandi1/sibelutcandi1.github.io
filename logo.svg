@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="50%" stop-color="#a755ff" />
+      <stop offset="100%" stop-color="#ff529a" />
+    </linearGradient>
+
+    <!-- Star Gradient -->
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff176" />
+      <stop offset="100%" stop-color="#ffa700" />
+    </linearGradient>
+
+    <!-- Book Gradient -->
+    <linearGradient id="bookGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Shadow Filter -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Outer Glow Badge -->
+  <rect x="15" y="15" width="170" height="170" rx="48" fill="url(#bgGrad)" filter="url(#shadow)" />
+  
+  <!-- Inner Card -->
+  <rect x="22" y="22" width="156" height="156" rx="42" fill="#1e293b" fill-opacity="0.88" />
+
+  <!-- Sparkles -->
+  <circle cx="48" cy="52" r="3.5" fill="#ffdf00" />
+  <circle cx="152" cy="48" r="4.5" fill="#00f0ff" />
+  <circle cx="160" cy="130" r="3" fill="#ff529a" />
+  <circle cx="42" cy="138" r="3" fill="#ffa700" />
+
+  <!-- Open Book Base -->
+  <g transform="translate(100, 142)" filter="url(#shadow)">
+    <!-- Book Backing -->
+    <path d="M -56 -2 Q -28 6 0 0 Q 28 6 56 -2 L 52 14 Q 26 22 0 16 Q -26 22 -52 14 Z" fill="#334155" />
+    <!-- Left Page -->
+    <path d="M -52 -5 Q -26 3 0 -3 L 0 13 Q -26 19 -50 11 Z" fill="url(#bookGrad)" />
+    <!-- Right Page -->
+    <path d="M 52 -5 Q 26 3 0 -3 L 0 13 Q 26 19 50 11 Z" fill="url(#bookGrad)" />
+    <!-- Page lines -->
+    <path d="M -42 1 Q -24 6 -8 2" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" fill="none" />
+    <path d="M -40 6 Q -24 11 -8 7" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" fill="none" />
+    <path d="M 42 1 Q 24 6 8 2" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" fill="none" />
+    <path d="M 40 6 Q 24 11 8 7" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Happy Star Mascot -->
+  <g transform="translate(100, 82)">
+    <!-- Star Body -->
+    <path d="M 0 -46 
+             L 11 -15 
+             L 44 -12 
+             L 19 10 
+             L 26 42 
+             L -0 26 
+             L -26 42 
+             L -19 10 
+             L -44 -12 
+             L -11 -15 Z" 
+          fill="url(#starGrad)" filter="url(#shadow)" stroke="#ffdf00" stroke-width="1.5" stroke-linejoin="round" />
+
+    <!-- Cute Cheeks -->
+    <ellipse cx="-16" cy="6" rx="5" ry="3" fill="#ff529a" opacity="0.6" />
+    <ellipse cx="16" cy="6" rx="5" ry="3" fill="#ff529a" opacity="0.6" />
+
+    <!-- Eyes (Happy Arches) -->
+    <path d="M -16 -2 Q -12 -7 -8 -2" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none" />
+    <path d="M 8 -2 Q 12 -7 16 -2" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none" />
+
+    <!-- Big Happy Smile -->
+    <path d="M -9 8 Q 0 18 9 8" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" fill="#e11d48" />
+
+    <!-- Graduation Cap (Toga) -->
+    <g transform="translate(0, -38)">
+      <!-- Cap Top Diamond -->
+      <polygon points="0,-16 32,-4 0,8 -32,-4" fill="#0f172a" stroke="#00f0ff" stroke-width="1.5" />
+      <polygon points="0,-14 28,-4 0,6 -28,-4" fill="#1e293b" />
+      <!-- Cap Skull Cap Base -->
+      <path d="M -16 -3 L -16 6 C -16 12 16 12 16 6 L 16 -3 Z" fill="#0f172a" />
+      <!-- Button on top -->
+      <circle cx="0" cy="-4" r="3" fill="#ffdf00" />
+      <!-- Tassel -->
+      <path d="M 0 -4 Q 18 -2 24 8 L 25 18" stroke="#ffdf00" stroke-width="2" fill="none" stroke-linecap="round" />
+      <polygon points="23,17 27,17 26,23 24,23" fill="#ffa700" />
+    </g>
+  </g>
+</svg>

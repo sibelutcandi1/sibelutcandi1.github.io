@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi - Petualangan Belajar PAUD & TK</title>
+    <script>
+        // Jika sudah login, langsung ke dashboard
+        if (localStorage.getItem('userData')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        appBg: '#0f172a',
+                        cardBg: '#1e293b',
+                        c1: '#00f0ff', 
+                        c2: '#ffa700', 
+                        c3: '#ff529a', 
+                        c4: '#00c3ff', 
+                        c5: '#a755ff', 
+                        c6: '#ffdf00', 
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-white font-sans min-h-screen flex flex-col relative items-center overflow-x-hidden">
+
+    <!-- Animasi Bangun Datar Bergerak Ke Atas -->
+    <ul class="bg-shapes">
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+    </ul>
+
+    <!-- Main Container -->
+    <div class="z-10 relative w-full max-w-md animate-fade-in flex-grow flex flex-col justify-center px-4 py-10">
+        
+
+        <div class="relative bg-cardBg/30 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-slate-700/50 shadow-2xl flex flex-col items-center text-center">
+            
+            <!-- Tombol Statistik Admin (Kecil di dalam Container) -->
+            <button onclick="bukaModalAdmin()" class="absolute top-4 right-4 bg-slate-800/60 backdrop-blur-md border border-slate-500 w-10 h-10 flex items-center justify-center rounded-full shadow-lg hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-c1 group" title="Halaman Statistik">
+                <span class="text-lg transition-transform group-active:scale-90 opacity-80 group-hover:opacity-100">📊</span>
+            </button>
+
+            <div class="mb-3 animate-float mt-2">
+                <img src="logo.svg" alt="Logo SIBELUT CANDI" class="w-24 sm:w-28 h-auto mx-auto drop-shadow-lg">
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold mb-2 text-c6 drop-shadow-md">Selamat Datang!</h1>
+            <p class="text-slate-300 mb-6 sm:mb-8 text-sm">Isi data dirimu dulu ya sebelum kita mulai bermain dan belajar bersama.</p>
+            
+            <form id="regForm" class="w-full flex flex-col gap-4 sm:gap-5 text-left">
+                
+                <div>
+                    <label class="block text-slate-300 text-sm font-bold mb-1.5 ml-1">Nama Lengkap</label>
+                    <input type="text" id="namaLengkap" required class="w-full bg-slate-800/60 border border-slate-600 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-c4 focus:ring-1 focus:ring-c4 transition-all" placeholder="Ketik namamu di sini...">
+                </div>
+                
+                <div>
+                    <label class="block text-slate-300 text-sm font-bold mb-1.5 ml-1">Asal Sekolah</label>
+                    <input type="text" id="asalSekolah" required class="w-full bg-slate-800/60 border border-slate-600 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-c4 focus:ring-1 focus:ring-c4 transition-all" placeholder="Contoh: TK Tunas Bangsa">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-300 text-sm font-bold mb-1.5 ml-1">Kecamatan</label>
+                        <input type="text" id="kecamatan" required class="w-full bg-slate-800/60 border border-slate-600 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-c4 focus:ring-1 focus:ring-c4 transition-all" placeholder="Kecamatan...">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 text-sm font-bold mb-1.5 ml-1">Kabupaten</label>
+                        <input type="text" id="kabupaten" required class="w-full bg-slate-800/60 border border-slate-600 rounded-2xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-c4 focus:ring-1 focus:ring-c4 transition-all" placeholder="Kabupaten...">
+                    </div>
+                </div>
+                
+                <button type="submit" class="mt-4 w-full bg-c1 text-appBg font-bold py-4 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(0,240,255,0.4)] relative z-20 text-lg">
+                    MULAI PETUALANGAN! ⭐
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Watermark / Footer -->
+    <footer class="w-full text-center py-6 mt-auto z-20 relative text-slate-400 text-sm md:text-base drop-shadow-md backdrop-blur-sm bg-slate-900/30 border-t border-slate-700/30">
+        <p class="font-bold text-slate-300 tracking-wide mb-1">Aplikasi PAUD TK Versi 1.00</p>
+        <p>Created By Fudak Winduko, SH. , M.Pd.</p>
+    </footer>
+
+    <!-- Modal Password Admin -->
+    <div id="modalAdmin" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-appBg/90 backdrop-blur-sm animate-fade-in">
+        <div class="bg-cardBg/90 backdrop-blur-xl border border-slate-600 rounded-3xl shadow-[0_0_40px_rgba(0,240,255,0.15)] max-w-sm w-full p-8 relative text-center">
+            <button onclick="tutupModalAdmin()" class="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition-colors">✕</button>
+            
+            <div class="text-5xl mb-4 drop-shadow-md">🔒</div>
+            <h2 class="text-2xl font-bold text-c1 mb-2">Akses Admin</h2>
+            <p class="text-slate-300 mb-6 text-sm">Silakan masukkan password admin untuk mengakses halaman statistik.</p>
+            
+            <input type="password" id="adminPassword" class="w-full bg-slate-800/60 border border-slate-600 rounded-2xl px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-c1 focus:ring-1 focus:ring-c1 transition-all mb-3 text-center" placeholder="Password...">
+            <p id="errorMsg" class="text-red-400 text-sm hidden mb-4 font-medium">❌ Kata sandi salah!</p>
+            
+            <button onclick="cekPasswordAdmin()" class="w-full bg-slate-700 text-white border border-slate-500 font-bold py-3 rounded-xl hover:bg-slate-600 transition-all active:scale-95 shadow-md mt-2">
+                Masuk Statistik
+            </button>
+        </div>
+    </div>
+
+    <!-- URL Google Apps Script Anda (Ganti dengan URL hasil deploy) -->
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzjonURAa1hE-zRy_KdqUSp98qP6nGwELZX18rt3z0q05tPf4HXEhydA2UuN2dzd9iw/exec';
+
+        // Logika Popup Admin
+        function bukaModalAdmin() {
+            document.getElementById('modalAdmin').classList.remove('hidden');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('errorMsg').classList.add('hidden');
+            // Fokus otomatis ke input password
+            setTimeout(() => document.getElementById('adminPassword').focus(), 100);
+        }
+
+        function tutupModalAdmin() {
+            document.getElementById('modalAdmin').classList.add('hidden');
+        }
+
+        function cekPasswordAdmin() {
+            const pass = document.getElementById('adminPassword').value;
+            if (pass === "Nirmala0903") {
+                window.location.href = "statistik.html";
+            } else {
+                document.getElementById('errorMsg').classList.remove('hidden');
+            }
+        }
+
+        // Agar bisa menekan Enter saat mengetik password
+        document.getElementById('adminPassword').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') cekPasswordAdmin();
+        });
+
+        // Tutup modal jika area luar diklik
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'modalAdmin') tutupModalAdmin();
+        });
+
+        const form = document.getElementById('regForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const btnSubmit = form.querySelector('button[type="submit"]');
+            const originalText = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = 'Memproses... ⏳';
+            btnSubmit.disabled = true;
+            
+            const userData = {
+                namaLengkap: document.getElementById('namaLengkap').value,
+                asalSekolah: document.getElementById('asalSekolah').value,
+                kecamatan: document.getElementById('kecamatan').value,
+                kabupaten: document.getElementById('kabupaten').value
+            };
+            
+            // Simpan ke LocalStorage
+            localStorage.setItem('userData', JSON.stringify(userData));
+
+            // Kirim ke Google Apps Script (Background)
+            if(APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('YOUR_ID')) {
+                fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Pakai no-cors agar tidak diblokir browser, tapi responsnya tidak bisa dibaca
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tipe: 'registrasi',
+                        ...userData
+                    })
+                }).then(() => {
+                    window.location.href = 'index.html';
+                }).catch(() => {
+                    // Walaupun gagal ngirim (misal offline), tetap bisa login
+                    window.location.href = 'index.html';
+                });
+            } else {
+                // Jika belum disetting URL-nya
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

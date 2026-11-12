@@ -1,0 +1,122 @@
+/* Animasi Latar Belakang Gradien Berubah Warna */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Animasi Mengambang (Float) */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Animasi transisi antar halaman */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+body {
+    background: linear-gradient(-45deg, #2e1065, #701a75, #7c2d12, #831843, #1e1b4b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+.card-hover {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efek Berkilau (Shine/Sweep) yang melewati kartu */
+.card-hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: all 0.75s ease;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.card-hover:hover::after {
+    left: 200%;
+    transition: all 0.75s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================================== */
+/* ANIMASI BANGUN DATAR TERBANG DI LATAR BELAKANG             */
+/* ========================================================== */
+.bg-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* Tetap berada di belakang elemen interaktif */
+    pointer-events: none; /* Agar tidak menghalangi klik */
+    margin: 0;
+    padding: 0;
+}
+
+.bg-shapes li {
+    position: absolute;
+    display: block;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.08); /* Putih transparan */
+    backdrop-filter: blur(2px); /* Sedikit efek kaca */
+    animation: animateShape 25s linear infinite;
+    bottom: -150px;
+}
+
+/* Jenis Bangun Datar */
+.shape-circle { border-radius: 50%; }
+.shape-square { border-radius: 15%; }
+.shape-triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+
+/* Pengaturan Posisi, Ukuran, dan Waktu (Acak) */
+.bg-shapes li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+.bg-shapes li:nth-child(2) { left: 10%; width: 50px; height: 50px; animation-delay: 2s; animation-duration: 12s; }
+.bg-shapes li:nth-child(3) { left: 70%; width: 40px; height: 40px; animation-delay: 4s; }
+.bg-shapes li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+.bg-shapes li:nth-child(5) { left: 65%; width: 30px; height: 30px; animation-delay: 0s; }
+.bg-shapes li:nth-child(6) { left: 75%; width: 90px; height: 90px; animation-delay: 3s; }
+.bg-shapes li:nth-child(7) { left: 35%; width: 120px; height: 120px; animation-delay: 7s; }
+.bg-shapes li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 25s; }
+.bg-shapes li:nth-child(9) { left: 20%; width: 35px; height: 35px; animation-delay: 2s; animation-duration: 35s; }
+.bg-shapes li:nth-child(10) { left: 85%; width: 100px; height: 100px; animation-delay: 0s; animation-duration: 11s; }
+.bg-shapes li:nth-child(11) { left: 5%; width: 70px; height: 70px; animation-delay: 5s; animation-duration: 20s; }
+.bg-shapes li:nth-child(12) { left: 90%; width: 45px; height: 45px; animation-delay: 1s; animation-duration: 15s; }
+
+@keyframes animateShape {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(720deg); /* Terbang ke atas & Berputar */
+        opacity: 0;
+    }
+}

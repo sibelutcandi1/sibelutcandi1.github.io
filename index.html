@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Belajar PAUD & TK</title>
+    <script>
+        // Cek apakah data registrasi ada. Jika tidak, arahkan ke login.
+        if (!localStorage.getItem('userData')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        appBg: '#0f172a',
+                        cardBg: '#1e293b',
+                        c1: '#00f0ff', // Cyan
+                        c2: '#ffa700', // Orange
+                        c3: '#ff529a', // Pink
+                        c4: '#00c3ff', // Light Blue
+                        c5: '#a755ff', // Purple
+                        c6: '#ffdf00', // Yellow
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-white font-sans min-h-screen flex flex-col relative items-center overflow-x-hidden">
+
+    <!-- User Profile Dropdown -->
+    <div class="fixed top-4 right-20 md:top-6 md:right-48 lg:right-[28rem] z-[60]">
+        <button id="userProfileBtn" class="bg-cardBg/80 backdrop-blur-md border border-slate-600 w-12 h-12 flex items-center justify-center rounded-full shadow-lg hover:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-c1 relative group">
+            <span class="text-2xl leading-none transition-transform group-active:scale-90">👤</span>
+        </button>
+        
+        <!-- Dropdown Menu -->
+        <div id="userDropdown" class="hidden absolute right-0 mt-3 w-56 bg-cardBg/95 backdrop-blur-lg border border-slate-600 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] py-2 flex flex-col overflow-hidden animate-fade-in origin-top-right">
+            <button onclick="bukaModal('modalTentang')" class="text-left px-5 py-3 hover:bg-slate-700/50 text-slate-200 font-medium transition-colors border-b border-slate-700/50 flex items-center gap-3">
+                <span class="text-xl">📱</span> Tentang Aplikasi
+            </button>
+            <button onclick="bukaModal('modalAboutMe')" class="text-left px-5 py-3 hover:bg-slate-700/50 text-slate-200 font-medium transition-colors border-b border-slate-700/50 flex items-center gap-3">
+                <span class="text-xl">👨‍💻</span> About Me
+            </button>
+            <button onclick="bukaModal('modalKeluar')" class="text-left px-5 py-3 hover:bg-red-500/20 text-red-400 font-medium transition-colors flex items-center gap-3">
+                <span class="text-xl">🚪</span> Keluar
+            </button>
+        </div>
+    </div>
+
+    <!-- Animasi Bangun Datar Bergerak Ke Atas -->
+    <ul class="bg-shapes">
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+        <li class="shape-square"></li>
+        <li class="shape-circle"></li>
+        <li class="shape-triangle"></li>
+    </ul>
+
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 py-8 md:py-12 w-full flex-grow flex flex-col z-10 relative">
+        
+        <!-- ========================================== -->
+        <!-- HALAMAN 1: DASHBOARD UTAMA (MENU KATEGORI) -->
+        <!-- ========================================== -->
+        <div id="mainView" class="w-full flex-grow flex flex-col animate-fade-in">
+            <!-- Header Section -->
+            <header class="text-center mb-12 flex flex-col items-center">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4">
+                    <div class="inline-flex items-center bg-slate-800/80 backdrop-blur-sm border border-slate-700 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full shadow-lg">
+                        <span class="text-c5 font-bold text-xs sm:text-sm tracking-wide">🎈 PAUD / TK</span>
+                    </div>
+                    <div class="inline-flex items-center bg-slate-800/80 backdrop-blur-sm border border-slate-700 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full shadow-lg">
+                        <span class="text-c3 font-bold text-xs sm:text-sm tracking-wide">⭐ Bermain Dan Belajar</span>
+                    </div>
+                    <a href="https://sdncandimulyo01.netlify.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-slate-800/80 hover:bg-slate-700/80 transition-colors backdrop-blur-sm border border-slate-700 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full shadow-lg cursor-pointer">
+                        <span class="text-c1 font-bold text-xs sm:text-sm tracking-wide hover:text-white transition-colors">🏫 SDN Candimulyo 01</span>
+                    </a>
+                    <div class="inline-flex items-center bg-slate-800/80 backdrop-blur-sm border border-slate-700 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full shadow-lg">
+                        <span id="sekolahBadge" class="text-c4 font-bold text-xs sm:text-sm tracking-wide">🏫 Asal Sekolah</span>
+                    </div>
+                </div>
+                
+                <div class="mb-3 animate-float inline-block">
+                    <img src="logo.svg" alt="Logo SIBELUT CANDI" class="w-20 sm:w-24 h-auto mx-auto drop-shadow-lg">
+                </div>
+                
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-wide flex items-center justify-center gap-2 sm:gap-3 drop-shadow-lg">
+                    <span class="text-3xl sm:text-4xl">🎵</span> 
+                    PETUALANGAN PINTAR
+                </h1>
+                
+                <div class="max-w-2xl mx-auto space-y-2">
+                    <h2 id="haloText" class="text-2xl text-c6 font-semibold drop-shadow-md">Halo Teman Hebat! 👋</h2>
+                    <p class="text-slate-200 text-lg md:text-xl drop-shadow-md">
+                        Selamat datang di taman bermain digital kita! 
+                    </p>
+                    <p class="text-slate-300 text-base md:text-lg drop-shadow-md">
+                        Ayo pilih kartu misimu hari ini. Belajar itu seru dan menyenangkan. <br/>
+                        <span class="text-white font-bold tracking-wide">Semangat belajar, kamu pasti bisa! 🚀</span>
+                    </p>
+                </div>
+            </header>
+
+            <!-- Grid Cards Section (Menu) -->
+            <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-8">
+                
+
+                <!-- Card 1: Agama & Moral -->
+                <div class="bg-cardBg/30 backdrop-blur-md rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center border-b-[6px] border-c1 card-hover shadow-xl">
+                    <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(0,240,255,0.5)]">🌟</div>
+                    <h3 class="text-c1 font-bold text-xl mb-2">Nilai Agama & Moral</h3>
+                    <p class="text-slate-300 text-sm mb-6 flex-grow">
+                        Menjadi anak baik. Kita belajar berdoa, bersyukur, dan sayang kepada teman.
+                    </p>
+                    <button onclick="bukaMisi('agama', 'Nilai Agama & Moral', '#00f0ff', '🌟')" class="w-full bg-c1 text-appBg font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(0,240,255,0.4)] relative z-20">
+                        LIHAT MISI
+                    </button>
+                </div>
+
+                <!-- Card 2: Fisik & Motorik -->
+                <div class="bg-cardBg/30 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-c2 card-hover shadow-xl">
+                    <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(255,167,0,0.5)]">🏃♂️</div>
+                    <h3 class="text-c2 font-bold text-xl mb-2">Fisik & Motorik</h3>
+                    <p class="text-slate-300 text-sm mb-6 flex-grow">
+                        Tubuh kuat dan lincah! Ayo melompat, menari, dan melatih otot tangan.
+                    </p>
+                    <button onclick="bukaMisi('fisik', 'Fisik & Motorik', '#ffa700', '🏃♂️')" class="w-full bg-c2 text-appBg font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(255,167,0,0.4)] relative z-20">
+                        LIHAT MISI
+                    </button>
+                </div>
+
+                <!-- Card 3: Kognitif -->
+                <div class="bg-cardBg/30 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-c3 card-hover shadow-xl">
+                    <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(255,82,154,0.5)]">🧩</div>
+                    <h3 class="text-c3 font-bold text-xl mb-2">Kognitif (Daya Pikir)</h3>
+                    <p class="text-slate-300 text-sm mb-6 flex-grow">
+                        Si detektif cilik! Waktunya bermain warna, bentuk, hewan, dan berhitung.
+                    </p>
+                    <button onclick="bukaMisi('kognitif', 'Kognitif', '#ff529a', '🧩')" class="w-full bg-c3 text-appBg font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(255,82,154,0.4)] relative z-20">
+                        LIHAT MISI
+                    </button>
+                </div>
+
+                <!-- Card 4: Bahasa -->
+                <div class="bg-cardBg/30 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-c4 card-hover shadow-xl">
+                    <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(0,195,255,0.5)]">📚</div>
+                    <h3 class="text-c4 font-bold text-xl mb-2">Bahasa & Literasi</h3>
+                    <p class="text-slate-300 text-sm mb-6 flex-grow">
+                        Juara bercerita. Mari mengenal huruf, membaca, dan bermain kata seru.
+                    </p>
+                    <button onclick="bukaMisi('bahasa', 'Bahasa & Literasi', '#00c3ff', '📚')" class="w-full bg-c4 text-appBg font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(0,195,255,0.4)] relative z-20">
+                        LIHAT MISI
+                    </button>
+                </div>
+
+                <!-- Card 5: Sosial Emosional -->
+                <div class="bg-cardBg/30 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-c5 card-hover shadow-xl">
+                    <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(167,85,255,0.5)]">🤝</div>
+                    <h3 class="text-c5 font-bold text-xl mb-2">Sosial & Emosional</h3>
+                    <p class="text-slate-300 text-sm mb-6 flex-grow">
+                        Teman yang hebat. Belajar berbagi mainan, sabar mengantre, dan mandiri.
+                    </p>
+                    <button onclick="bukaMisi('sosial', 'Sosial & Emosional', '#a755ff', '🤝')" class="w-full bg-c5 text-appBg font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(167,85,255,0.4)] relative z-20">
+                        LIHAT MISI
+                    </button>
+                </div>
+
+                <!-- Card 6: Seni Kreativitas -->
+                <div class="bg-cardBg/30 backdrop-blur-md rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-c6 card-hover shadow-xl">
+                    <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(255,223,0,0.5)]">🎨</div>
+                    <h3 class="text-c6 font-bold text-xl mb-2">Seni & Kreativitas</h3>
+                    <p class="text-slate-300 text-sm mb-6 flex-grow">
+                        Seniman cilik berkarya! Waktunya menggambar, menyanyi, dan berkreasi.
+                    </p>
+                    <button onclick="bukaMisi('seni', 'Seni & Kreativitas', '#ffdf00', '🎨')" class="w-full bg-c6 text-appBg font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(255,223,0,0.4)] relative z-20">
+                        LIHAT MISI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN 2: DETAIL APLIKASI KATEGORI        -->
+        <!-- ========================================== -->
+        <div id="detailView" class="w-full flex-grow flex flex-col hidden">
+            
+            <!-- Header Detail & Tombol Kembali -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-10 bg-slate-800/50 p-6 rounded-3xl backdrop-blur-md border border-slate-700/50">
+                <button onclick="kembaliKeMenu()" class="bg-slate-700 text-white font-bold py-3 px-6 rounded-2xl hover:bg-slate-600 transition-colors shadow-lg flex items-center gap-2 active:scale-95 w-full md:w-auto justify-center">
+                    <span class="text-xl">⬅️</span> KEMBALI
+                </button>
+                
+                <div class="text-center md:text-right flex-grow">
+                    <h2 id="detailTitle" class="text-3xl md:text-4xl font-bold mb-1 drop-shadow-md"></h2>
+                    <p class="text-slate-300">Ayo pilih kartu permainannya dan mulai petualanganmu!</p>
+                </div>
+            </div>
+
+            <!-- Pembungkus relatif untuk Grid Aplikasi Spesifik agar karakter bisa menempel -->
+            <div class="relative w-full">
+
+                <!-- Kontainer Grid untuk Aplikasi Spesifik -->
+                <div id="appListContainer" class="w-full">
+                    <!-- Data aplikasi akan disuntikkan oleh Javascript di sini -->
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+
+    <!-- Watermark / Footer -->
+    <footer class="w-full text-center py-6 mt-auto z-20 relative text-slate-400 text-sm md:text-base drop-shadow-md backdrop-blur-sm bg-slate-900/30 border-t border-slate-700/30">
+        <p class="font-bold text-slate-300 tracking-wide mb-1">Aplikasi PAUD TK Versi 1.00</p>
+        <p>Created By Fudak Winduko, SH. , M.Pd.</p>
+    </footer>
+
+    <!-- Modal Tentang Aplikasi -->
+    <div id="modalTentang" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-appBg/80 backdrop-blur-sm animate-fade-in">
+        <div class="bg-cardBg/90 backdrop-blur-xl border-2 border-c4 rounded-3xl shadow-[0_0_40px_rgba(0,195,255,0.2)] max-w-md w-full p-8 relative">
+            <button onclick="tutupModal('modalTentang')" class="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition-colors">✕</button>
+            
+            <div class="text-6xl text-center mb-4 drop-shadow-md animate-float">📱</div>
+            <h2 class="text-2xl font-bold text-c4 text-center mb-4">Tentang Aplikasi</h2>
+            <div class="text-slate-300 space-y-3 text-sm md:text-base leading-relaxed">
+                <p><strong>Aplikasi Petualangan Belajar PAUD & TK</strong> adalah platform edukasi interaktif yang dirancang khusus untuk membantu anak-anak usia dini belajar sambil bermain dengan cara yang menyenangkan.</p>
+                <p>Dilengkapi dengan 6 pilar pembelajaran utama: <strong>Agama & Moral, Fisik & Motorik, Kognitif, Bahasa, Sosial Emosional,</strong> dan <strong>Seni Kreativitas.</strong></p>
+                <p class="text-center text-c6 font-semibold mt-6 text-lg border-t border-slate-700/50 pt-4">Versi 1.00</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal About Me -->
+    <div id="modalAboutMe" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-appBg/80 backdrop-blur-sm animate-fade-in">
+        <div class="bg-cardBg/90 backdrop-blur-xl border-2 border-c3 rounded-3xl shadow-[0_0_40px_rgba(255,82,154,0.2)] max-w-md w-full p-8 relative text-center">
+            <button onclick="tutupModal('modalAboutMe')" class="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center transition-colors">✕</button>
+            
+            <div class="text-6xl mb-4 drop-shadow-[0_0_15px_rgba(255,82,154,0.5)] animate-float">👨‍🏫</div>
+            <h2 class="text-2xl font-bold text-c3 mb-1">Fudak Winduko, SH., M.Pd.</h2>
+            <p class="text-c4 font-medium mb-5">Kreator & Pengembang Aplikasi</p>
+            
+            <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-4 text-sm text-slate-300 mb-6 text-left leading-relaxed">
+                <p>Saya adalah seorang pendidik yang berdedikasi untuk menciptakan lingkungan belajar yang menyenangkan, interaktif, dan mudah diakses oleh anak-anak usia dini melalui pemanfaatan teknologi digital.</p>
+            </div>
+            
+            <button onclick="tutupModal('modalAboutMe')" class="w-full bg-c3 text-white font-bold py-3.5 rounded-xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(255,82,154,0.4)]">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Keluar -->
+    <div id="modalKeluar" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-appBg/80 backdrop-blur-sm animate-fade-in">
+        <div class="bg-cardBg/90 backdrop-blur-xl border-2 border-red-500/50 rounded-3xl shadow-[0_0_40px_rgba(239,68,68,0.2)] max-w-sm w-full p-8 relative text-center">
+            
+            <div class="text-6xl mb-4 drop-shadow-md animate-float">🚪</div>
+            <h2 class="text-2xl font-bold text-red-400 mb-2">Keluar Aplikasi?</h2>
+            <p class="text-slate-300 mb-8 text-sm md:text-base">Apakah kamu yakin ingin keluar dari petualangan ini?</p>
+            
+            <div class="flex gap-4">
+                <button onclick="tutupModal('modalKeluar')" class="w-full bg-slate-700 text-white font-bold py-3 rounded-xl hover:bg-slate-600 transition-all active:scale-95 border border-slate-600">
+                    Tidak
+                </button>
+                <button onclick="prosesKeluar()" class="w-full bg-red-500 text-white font-bold py-3 rounded-xl hover:brightness-110 transition-all active:scale-95 shadow-[0_4px_15px_rgba(239,68,68,0.4)]">
+                    Ya, Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
